@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RemoteJobsHub — Global Remote Jobs</title>
+<meta name="description" content="RemoteJobsHub lists global remote AI training, mathematics, language, engineering and support jobs from top platforms in one place.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💼</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="#">💼 Remote<span>Jobs</span>Hub</a>
+  <nav>
+    <a href="#jobs">Jobs</a><a href="#profile">My Profile</a><a href="#saved">Saved</a>
+    <a class="tg" href="https://t.me/remoteaccessontg" target="_blank" rel="noopener">✈ Telegram</a>
+    <button id="themeBtn" aria-label="Toggle dark mode">🌙</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Global remote jobs, one hub.</h1>
+  <p>AI training, mathematics, language, engineering &amp; support roles from top platforms — updated regularly, free to browse.</p>
+  <div class="searchbar"><input id="search" type="search" placeholder="Search jobs, skills, platforms… e.g. mathematics"></div>
+  <div class="hero-cta">
+    <a class="btn tg-btn" href="https://t.me/remoteaccessontg" target="_blank" rel="noopener">✈ Join Telegram for job alerts</a>
+    <a class="btn ghost" href="#profile">Build profile &amp; get matches</a>
+  </div>
+  <p class="stats" id="stats"></p>
+</section>
+
+<main>
+  <section id="jobs">
+    <div class="chips" id="chips"></div>
+    <div class="filters">
+      <select id="platformFilter"><option value="">All platforms</option></select>
+      <select id="skillFilter"><option value="">All skills</option></select>
+      <select id="payFilter"><option value="0">Any pay</option><option value="20">$20+/hr</option><option value="30">$30+/hr</option><option value="45">$45+/hr</option></select>
+      <select id="sort"><option value="new">Newest first</option><option value="pay">Highest pay</option><option value="match">Best match</option></select>
+    </div>
+    <div class="grid" id="jobGrid"></div>
+    <p class="empty" id="empty" hidden>No jobs match. Try clearing filters.</p>
+  </section>
+
+  <section id="profile" class="card">
+    <h2>👤 My Profile &amp; Matches</h2>
+    <p>Saved only in your browser. We rank jobs by how well they match your skills.</p>
+    <form id="profileForm">
+      <input name="name" placeholder="Full name" autocomplete="name">
+      <input name="email" type="email" placeholder="Email" autocomplete="email">
+      <input name="country" placeholder="Country">
+      <input name="skills" placeholder="Skills, comma separated — e.g. Mathematics, Yoruba, React">
+      <input name="minPay" type="number" min="0" placeholder="Minimum $/hr (optional)">
+      <button class="btn" type="submit">Save profile &amp; see matches</button>
+    </form>
+    <p id="profileMsg"></p>
+  </section>
+
+  <section id="saved" class="card">
+    <h2>🔖 Saved Jobs</h2><div class="grid" id="savedGrid"></div>
+    <p class="empty" id="savedEmpty">No saved jobs yet — tap 🔖 on any job.</p>
+  </section>
+</main>
+
+<footer>
+  <p><strong>RemoteJobsHub</strong> — global remote opportunities in one place.</p>
+  <p><a href="https://t.me/remoteaccessontg" target="_blank" rel="noopener">✈ Telegram channel</a> · Never pay a fee to apply for a job. Always verify eligibility &amp; payout on the platform before starting.</p>
+</footer>
+
+<div class="modal" id="modal" hidden><div class="modal-box" id="modalBox"></div></div>
+<script src="jobs.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
