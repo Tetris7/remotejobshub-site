@@ -14,7 +14,7 @@ function card(j){const s=matchScore(j),isSaved=saved().includes(j.id),url=applyU
  <div class="actions">${url?`<a class="btn apply" href="${url}" target="_blank" rel="noopener">Apply →</a>`:`<span class="btn apply" style="opacity:.55">Link soon</span>`}
  <button class="icon-btn" onclick="openJob(${j.id})">Details</button>
  <button class="icon-btn" onclick="toggleSave(${j.id})" title="Save">${isSaved?"🔖":"☆"}</button>
- <a class="icon-btn" href="${waShare(j)}" target="_blank" rel="noopener" title="Share on WhatsApp">WhatsApp</a></div></article>`}
+ <a class="icon-btn" href="${waShare(j)}" target="_blank" rel="noopener" title="Share on WhatsApp">Share on WhatsApp</a></div></article>`}
 function render(){
  const q=$("#search").value.toLowerCase(),pf=$("#platformFilter").value,sf=$("#skillFilter").value,min=+$("#payFilter").value,sort=$("#sort").value;
  let list=jobs.filter(j=>(category==="All"||j.category===category)&&(!pf||j.platform===pf)&&(!sf||j.skills.includes(sf))&&j.pay>=min&&(!q||JSON.stringify(j).toLowerCase().includes(q)));
@@ -30,7 +30,7 @@ window.openJob=id=>{const j=jobs.find(x=>x.id===id),url=applyUrl(j);
  <p class="meta">🌍 ${j.location} · ${j.type} · Posted ${j.posted}</p><p>${j.desc}</p>
  <div class="tags">${j.skills.map(x=>`<span class="tag">${x}</span>`).join("")}</div><br>
  <div class="actions">${url?`<a class="btn apply" href="${url}" target="_blank" rel="noopener">Apply on ${j.platform} →</a>`:`<span class="btn apply" style="opacity:.55">Link soon</span>`}
- <a class="icon-btn" href="${waShare(j)}" target="_blank" rel="noopener">Share WhatsApp</a></div>`;
+ <a class="icon-btn" href="${waShare(j)}" target="_blank" rel="noopener">Share on WhatsApp</a></div>`;
  $("#modal").hidden=false};
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")e.target.hidden=true});
 // init filters/chips
